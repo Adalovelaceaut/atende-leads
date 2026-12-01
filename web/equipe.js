@@ -19,7 +19,7 @@
 
   AL.seletorTema('tema');
   AL.seletorTema('tema-cad');
-  AL.api('GET', '/api/aparencia').then(a => { $('negocio').textContent = a.nome_exibido; $('logo').textContent = AL.iniciais(a.nome_exibido); }).catch(() => {});
+  AL.api('GET', '/api/aparencia').then(a => { $('negocio').textContent = a.nome_exibido; AL.logoBrasao($('logo'), a.nome_exibido); }).catch(() => {});
 
   function botoesContato(ch, compacto) {
     const tel = '<a class="btn' + (compacto ? ' ic' : '') + '" href="' + esc(ch.link_ligar) + '" aria-label="Ligar (telefone)" title="Ligação comum pelo telefone">' +
@@ -37,7 +37,7 @@
   function oferta(ch) {
     const demais = ch.status === 'alerta', q = quente(ch);
     return '<article class="of t-' + (q ? 'quente' : esc(ch.nota || 'frio')) + '" data-of="' + ch.id + '">' +
-      '<div class="txt"><div class="l1"><strong>' + esc(ch.lead_nome || AL.fone(ch.telefone) || 'Lead') + '</strong>' +
+      '<div class="txt"><div class="l1"><strong>' + esc(ch.lead_nome || AL.fone(ch.telefone) || 'Cidadão') + '</strong>' +
       AL.nota(ch.nota) + '<span class="motivo">' + esc(AL.MOTIVO[ch.motivo] || '') + (ch.interesse_nome ? ' · ' + esc(ch.interesse_nome) : '') + '</span>' +
       '<span class="espera' + (demais ? ' demais' : '') + '">' + ic('clock') + 'esperando ' + esc(AL.dur(ch.minutos)) + (demais ? ' · demais' : '') + '</span></div>' +
       (ch.silencioso ? '<p class="calado">' + ic('spark') + 'Chance de venda percebida pelo robô: o cliente não pediu contato. Apresente-se com calma.</p>' : '') +
@@ -65,8 +65,8 @@
     $('robo-mim').setAttribute('aria-pressed', String(!!eu.robo_por_mim));
     $('robo-mim').querySelector('.estado').textContent = eu.robo_por_mim ? 'ligado' : 'desligado';
     if (vista === 'equipe') await vistaEquipe();
-    $('retornos').innerHTML = eu.retornos_hoje.length ? '<table><thead><tr><th>Hora</th><th>Lead</th><th>Telefone</th></tr></thead><tbody>' +
-      eu.retornos_hoje.map(r => '<tr><td>' + esc(r.em.slice(11, 16)) + '</td><td>' + esc(r.nome || 'Lead') + '</td><td>' +
+    $('retornos').innerHTML = eu.retornos_hoje.length ? '<table><thead><tr><th>Hora</th><th>Cidadão</th><th>Telefone</th></tr></thead><tbody>' +
+      eu.retornos_hoje.map(r => '<tr><td>' + esc(r.em.slice(11, 16)) + '</td><td>' + esc(r.nome || 'Cidadão') + '</td><td>' +
         esc(AL.fone(r.telefone)) + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Nenhum retorno marcado para hoje.</p>';
     if (vista === 'clientes') await contatos();
     if (fichaLeadId) {
@@ -85,7 +85,7 @@
     $('conversas').innerHTML = cs.length ? cs.map(ch => {
       const sr = ch.sem_resposta_min, nv = novas(ch);
       return '<button type="button" class="ct' + (nv ? ' tem-nova' : '') + '" data-ficha="' + ch.lead_id + '" data-ch="' + ch.id + '"' +
-        (String(ch.id) === String(fichaChId) ? ' aria-current="true"' : '') + '><span class="l1"><strong>' + esc(ch.lead_nome || AL.fone(ch.telefone) || 'Lead') + '</strong>' +
+        (String(ch.id) === String(fichaChId) ? ' aria-current="true"' : '') + '><span class="l1"><strong>' + esc(ch.lead_nome || AL.fone(ch.telefone) || 'Cidadão') + '</strong>' +
         '<span class="ha">#' + ch.id + '</span></span><span class="l3">' + AL.nota(ch.nota === 'frio' ? '' : ch.nota) +
         (nv ? '<span class="selo novas">mensagem nova</span>' : '') +
         (sr != null ? '<span class="espera' + (sr >= 5 ? ' demais' : '') + '">' + ic('clock') + 'sem resposta há ' + esc(AL.dur(sr)) + '</span>' : '<span class="mut">respondido</span>') +
@@ -95,7 +95,7 @@
     const abas = $('abas-conv');
     abas.hidden = cs.length < 2;
     abas.innerHTML = cs.length < 2 ? '' : cs.map(ch => '<button type="button" data-ficha="' + ch.lead_id + '" data-ch="' + ch.id + '" aria-pressed="' +
-      (String(ch.id) === String(fichaChId)) + '"' + (novas(ch) ? ' class="tem-nova"' : '') + '>' + esc((ch.lead_nome || 'Lead').split(' ')[0]) +
+      (String(ch.id) === String(fichaChId)) + '"' + (novas(ch) ? ' class="tem-nova"' : '') + '>' + esc((ch.lead_nome || 'Cidadão').split(' ')[0]) +
       (novas(ch) ? ' <span class="pt" aria-label="mensagem nova"></span>' : '') + '</button>').join('');
     const n = (eu.ofertas || []).length + cs.filter(novas).length;
     $('nv-atender').hidden = !n; $('nv-atender').textContent = n;
@@ -124,10 +124,10 @@
   function alarmeQuente(qs) {
     const on = qs.length > 0, cfg = eu.alertas || {};
     $('alerta-quente').hidden = !on;
-    if (qs.length !== alarmeN) { alarmeN = qs.length; $('quente-sr').textContent = qs.length ? qs.length + (qs.length === 1 ? ' cliente quente esperando' : ' clientes quentes esperando') : ''; }
+    if (qs.length !== alarmeN) { alarmeN = qs.length; $('quente-sr').textContent = qs.length ? qs.length + (qs.length === 1 ? ' cidadão prioritário esperando' : ' cidadãos prioritários esperando') : ''; }
     $('espera').classList.toggle('tem-quente', on);
-    if (on) $('alerta-quente-txt').textContent = qs.length === 1 ? (qs[0].lead_nome || 'Cliente') + ' é cliente quente e está esperando há ' + AL.dur(qs[0].minutos) + ': atenda agora'
-      : qs.length + ' clientes quentes esperando: atenda agora';
+    if (on) $('alerta-quente-txt').textContent = qs.length === 1 ? (qs[0].lead_nome || 'Cidadão') + ' é prioritário e está esperando há ' + AL.dur(qs[0].minutos) + ': atenda agora'
+      : qs.length + ' cidadãos prioritários esperando: atenda agora';
     const tocar = on && cfg.bip_quente && eu.status !== 'fora';  // quem está Fora não pode assumir: sem bip
     $('som-quente').hidden = !tocar || (somLigado() && actx && actx.state === 'running');
     if (!tocar) { clearInterval(alarme); alarme = null; return; }
@@ -147,10 +147,10 @@
     (eu.chamados || []).forEach(ch => { atual.msg[ch.id] = ch.ultima_msg_lead; });
     if (conhecidos) {
       const of = (eu.ofertas || []).filter(o => !conhecidos.of.has(o.id));
-      if (of.length) notificar('Cliente para assumir', (of[0].lead_nome || 'Um cliente') + (of.length > 1 ? ' e mais ' + (of.length - 1) : '') + ' está esperando.');
+      if (of.length) notificar('Cidadão para assumir', (of[0].lead_nome || 'Um cidadão') + (of.length > 1 ? ' e mais ' + (of.length - 1) : '') + ' está esperando.');
       const ms = (eu.chamados || []).filter(ch => ch.ultima_msg_lead > (conhecidos.msg[ch.id] ?? ch.ultima_msg_lead));
       if (ms.length && !(ms.length === 1 && String(ms[0].id) === String(fichaChId) && !document.hidden))
-        notificar('Mensagem nova', (ms[0].lead_nome || 'Cliente') + ' escreveu.');
+        notificar('Mensagem nova', (ms[0].lead_nome || 'Cidadão') + ' escreveu.');
     }
     conhecidos = atual;
   }
@@ -168,13 +168,13 @@
       (e.robo_por_mim ? '<span class="selo">' + ic('spark') + 'robô responde</span>' : '') + '<span class="dir">' + esc(AL.COLAB[e.status] || e.status) +
       (e.status !== 'atendendo' ? ' há ' + esc(AL.dur(e.minutos)) : '') + '</span></div>' + (e.proximo ? '<p><strong>Próximo da vez</strong></p>' : '') + '</div>').join('');
     $('ve-fila-n').textContent = p.fila.length;
-    $('ve-fila').innerHTML = p.fila.length ? p.fila.map(f => '<div class="it"><div class="l1"><strong>' + esc(f.lead || 'Lead') + '</strong>' +
+    $('ve-fila').innerHTML = p.fila.length ? p.fila.map(f => '<div class="it"><div class="l1"><strong>' + esc(f.lead || 'Cidadão') + '</strong>' +
       (f.prioridade === 'quente' ? AL.nota('quente') : '') + '<span class="espera' + (f.status === 'alerta' ? ' demais' : '') + '" style="margin-left:auto">' + ic('clock') +
       esc(AL.dur(f.minutos)) + '</span></div><p>' + esc(AL.MOTIVO[f.motivo] || '') + (f.ofertado_a ? ' · oferecido a ' + esc(nome(f.ofertado_a)) : '') + '</p></div>').join('')
       : '<p class="vazio">Ninguém esperando.</p>';
     const at = p.atendendo || [];
     $('ve-at-n').textContent = at.length;
-    $('ve-atendendo').innerHTML = at.length ? at.map(a => '<div class="it"><div class="l1"><strong>' + esc(a.lead || 'Lead') + '</strong><span class="dir">há ' +
+    $('ve-atendendo').innerHTML = at.length ? at.map(a => '<div class="it"><div class="l1"><strong>' + esc(a.lead || 'Cidadão') + '</strong><span class="dir">há ' +
       esc(AL.dur(a.minutos)) + '</span></div><p>com ' + esc(nome(a.dono)) + '</p></div>').join('') : '<p class="vazio">Ninguém em atendimento.</p>';
   }
 
@@ -200,7 +200,7 @@
     $('ct-n').textContent = filtro ? '' : contatosCache.length;
     $('contatos').innerHTML = ls.length ? ls.map(l => '<button type="button" class="ct" data-ficha="' + l.id + '"' +
       (l.chamado_aberto ? ' data-ch="' + l.chamado_aberto + '"' : '') + (String(l.id) === String(fichaLeadId) ? ' aria-current="true"' : '') + '>' +
-      '<span class="l1"><strong>' + esc(l.nome || AL.fone(l.telefone) || 'Lead') + '</strong><span class="ha">' + esc(AL.ha(l.minutos_desde_contato)) + '</span></span>' +
+      '<span class="l1"><strong>' + esc(l.nome || AL.fone(l.telefone) || 'Cidadão') + '</strong><span class="ha">' + esc(AL.ha(l.minutos_desde_contato)) + '</span></span>' +
       (l.ultima_mensagem ? '<span class="msg" style="display:block">“' + esc(l.ultima_mensagem) + '”</span>' : '') +
       '<span class="l3">' + AL.selo(l.status) + AL.nota(l.nota === 'frio' ? '' : l.nota) +
       (l.novas > 0 ? '<span class="selo novas">' + l.novas + (l.novas === 1 ? ' nova' : ' novas') + '</span>' : '') +
@@ -248,7 +248,7 @@
     if (chv) visto[chv.id] = chv.ultima_msg_lead;
     fichaChamado = f.chamados.find(c => String(c.id) === String(chId)) || f.chamados.find(c => c.status !== 'fechado') || f.chamados[f.chamados.length - 1];
     fichaChId = fichaChamado ? fichaChamado.id : null;
-    const lead = f.lead, nome = lead.nome || AL.fone(lead.telefone) || 'Lead';
+    const lead = f.lead, nome = lead.nome || AL.fone(lead.telefone) || 'Cidadão';
     $('inicio').hidden = true; $('atend').hidden = false; $('area').classList.add('aberta');
     $('at-nome').textContent = nome; $('fi-nome').textContent = nome;
     $('at-num').textContent = fichaChamado ? '#' + fichaChamado.id : '';
@@ -287,8 +287,8 @@
     if (encerrado) {
       const apagado = String(lead.telefone || '').startsWith('apagado-');
       const bloq = !!lead.nao_contatar || apagado;
-      $('at-retomar-txt').textContent = apagado ? 'Este cliente pediu para apagar os dados.' : bloq ? 'Este cliente pediu para não ser mais contatado. Se ele voltar a escrever, o atendimento é liberado de novo.'
-        : 'Atendimento encerrado' + (fichaChamado && fichaChamado.resultado ? ' (' + (AL.RESULTADO[fichaChamado.resultado] || fichaChamado.resultado) + ')' : '') + '. Você pode voltar a falar com este cliente.';
+      $('at-retomar-txt').textContent = apagado ? 'Este cidadão pediu para apagar os dados.' : bloq ? 'Este cidadão pediu para não ser mais contatado. Se ele voltar a escrever, o atendimento é liberado de novo.'
+        : 'Atendimento encerrado' + (fichaChamado && fichaChamado.resultado ? ' (' + (AL.RESULTADO[fichaChamado.resultado] || fichaChamado.resultado) + ')' : '') + '. Você pode voltar a falar com este cidadão.';
       $('at-retomar-btn').hidden = bloq; $('at-retomar-btn').dataset.lead = leadId;
     }
     $('at-so-ler').textContent = !fichaChamado ? '' : fichaChamado.status === 'atendendo' ? 'Este atendimento está com outra pessoa da equipe.'
@@ -316,9 +316,9 @@
 
   function camposFechar() {
     const r = $('f-resultado').value;
-    document.querySelector('[data-campo=valor]').hidden = r !== 'vendeu';
+    document.querySelector('[data-campo=valor]').hidden = true;
     document.querySelector('[data-campo=produto]').hidden = r !== 'vendeu';
-    $('f-valor').required = r === 'vendeu';
+    $('f-valor').required = false;
     document.querySelector('[data-campo=retornar_em]').hidden = r !== 'retornar';
     $('f-retornar').required = r === 'retornar';
     document.querySelector('[data-campo=motivo]').hidden = !MOTIVOS[r];
@@ -400,7 +400,7 @@
   });
   $('robo-mim').addEventListener('click', async () => {
     const ativo = $('robo-mim').getAttribute('aria-pressed') !== 'true';
-    try { await api('POST', '/api/equipe/robo', {ativo}); aviso(ativo ? 'O robô vai responder as dúvidas dos seus clientes enquanto você não responde.' : 'Robô desligado: só você responde.'); carregar(); }
+    try { await api('POST', '/api/equipe/robo', {ativo}); aviso(ativo ? 'O assistente virtual responde as dúvidas dos cidadãos enquanto você não responde.' : 'Robô desligado: só você responde.'); carregar(); }
     catch (e) { aviso(e.message, true); }
   });
   $('avisos').addEventListener('click', async () => {
@@ -461,7 +461,7 @@
     const b = $('at-retomar-btn'); b.disabled = true;
     try {
       const r = await api('POST', '/api/equipe/leads/' + b.dataset.lead + '/retomar', {});
-      aviso('Conversa retomada. Escreva para o cliente.'); await carregar(); mudarVista('atender');
+      aviso('Conversa retomada. Escreva para o cidadão.'); await carregar(); mudarVista('atender');
       await abrirFicha(r.lead_id, r.id); $('resposta').focus();
     } catch (e) { aviso(e.message, true); } finally { b.disabled = false; }
   });
@@ -528,15 +528,13 @@
   }
   $('f-por-fora').addEventListener('change', () => {
     const f = $('f-por-fora').checked;
-    $('f-nota-rot').textContent = f ? 'O que foi combinado fora do sistema (obrigatório: fica na conversa do cliente)' : 'Nota (opcional)';
-    $('f-nota').required = f; $('f-nota').placeholder = f ? 'Ex.: fechou o trimestral no Pix, começa segunda às 7h' : 'Ex.: começa segunda, 7h';
+    $('f-nota-rot').textContent = f ? 'O que foi combinado fora do sistema (obrigatório: fica na conversa do cidadão)' : 'Nota (opcional)';
+    $('f-nota').required = f; $('f-nota').placeholder = f ? 'Ex.: Prefeitura respondeu o protocolo, retorno na segunda às 7h' : 'Ex.: retorno na segunda, 7h';
   });
   $('form-fechar').addEventListener('submit', async ev => {
     ev.preventDefault();
     const r = $('f-resultado').value, corpo = {resultado: r};
     if (r === 'vendeu') {
-      corpo.valor = parseFloat(String($('f-valor').value).replace(',', '.'));
-      if (!(corpo.valor >= 0)) { aviso('Informe o valor da venda.', true); $('f-valor').focus(); return; }
       if ($('f-produto').value) corpo.produto = $('f-produto').value;
     }
     if (r === 'retornar') corpo.retornar_em = $('f-retornar').value.slice(0, 16);

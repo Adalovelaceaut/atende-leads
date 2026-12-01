@@ -56,6 +56,35 @@ def negado(antes):
     return len(ws) >= 2 and tuple(ws[-2:]) in NEGACAO_2 or (len(ws) >= 3 and tuple(ws[-3:-1]) in NEGACAO_2)
 
 
+FECHA_PALAVRAS = {'obrigado', 'obrigada', 'obg', 'brigado', 'brigada', 'valeu', 'vlw', 'agradeco', 'muito', 'mesmo',
+                  'nenhum', 'nenhuma', 'nao', 'sem', 'tem', 'tenho', 'ha', 'existe', 'problema', 'problemas', 'por', 'aqui',
+                  'ai', 'de', 'nada', 'tudo', 'bem', 'certo', 'ok', 'ta', 'beleza', 'novo', 'pessoal', 'gente', 'todos',
+                  'oi', 'ola', 'opa', 'bom', 'boa', 'dia', 'tarde', 'noite', 'e', 'a', 'o', 'pela', 'pelo', 'ajuda', 'atencao',
+                  'obrigadas', 'obrigados', 'hey', 'hello', 'alo', 'eai', 'oie', 'oii', 'vai', 'como', 'voce'}
+
+# verbos soltos que só aparecem em recusa quando a queixa vem negada ('não quero cancelar', 'nunca tive reclamação')
+FECHA_NEGADAS = {'quero', 'vou', 'preciso', 'pretendo', 'tive', 'mais', 'uma', 'um', 'nunca', 'jamais', 'pretendo', 'reclamacao', 'reclamacoes', 'cancelamento', 'cancelar'}
+
+RECUSA_ANTES = re.compile(r'(?<!\w)(nao|nunca|jamais|nenhum|nenhuma|sem)\s+(?:(?:quero|vou|preciso|pretendo|tenho|tive|tem|ha|existe|uma|um|de|mais)\s+){0,2}$')
+
+
+def encerramento(t, palavras):
+    """Mensagem que só fecha a conversa (agradecimento, saudação, 'nenhum problema'): todas as palavras são de
+    fechamento e não sobra nenhuma palavra de conteúdo. Qualquer relato junto ('obrigado, mas o poste apagou')
+    NÃO é encerramento e segue abrindo chamado. Câmara: texto livre de 3+ palavras abre demanda, isto não."""
+    permitidas = FECHA_PALAVRAS | FECHA_NEGADAS | {w for x in PRECISA for w in normalizar(x).split()}
+    if not palavras or not palavras <= permitidas:
+        return False  # há palavra de conteúdo: é relato
+    for termo in PRECISA:
+        n = normalizar(termo)
+        for m in re.finditer(rf'(?<!\w){re.escape(n)}s?(?!\w)', t):
+            if n.startswith('nao '):
+                return False  # 'não funciona' afirma o defeito
+            if not RECUSA_ANTES.search(t[:m.start()]):
+                return False  # queixa/cancelamento sem negação: é relato
+    return True
+
+
 def tem_palavra(t, termos):
     """Termo como palavra/expressão inteira (aceita plural com 's'), ignorando a forma negada simples."""
     for termo in termos:
@@ -193,7 +222,8 @@ def _duvida_em_espera(c, t, texto, lid=None):
     if prod and base.preco_vigente(c, prod):
         return f"{prod['nome']}: {base.preco_vigente(c, prod)}. Alguém da equipe já vai falar com você sobre isso."
     if len(t.split()) >= 3:  # "ok", "obrigado", "alguém aí?" não vão para a IA
-        return cerebro.responder_duvida(c, texto, lid)
+        # relato/detalhe novo não é pergunta: SEM_RESPOSTA da dúvida cai no acolhimento da demanda
+        return cerebro.responder_duvida(c, texto, lid) or cerebro.responder_demanda(c, texto, lid)
     return None
 
 def casar_faq(c, t):
@@ -206,6 +236,9 @@ def casar_faq(c, t):
                 continue
             nota = len(pp & palavras) / len(pp)
             if nota >= 0.6 and nota > melhor:
+                # gatilho de 1 palavra ('bairro', 'ponte') não sequestra mensagem longa: só vale em mensagem curta
+                if len(pp) == 1 and len(palavras) > 5:
+                    continue
                 melhor, resposta = nota, item.get('resposta')
     return resposta
 
@@ -349,6 +382,15 @@ def decidir(c, lead, texto, t, primeiro, aberto):
     if base.pergunta_horario(t):
         _zerar_falhas(c, lid)
         return [base.resposta_horario(c, t, casar_faq(c, t))]
+    # Câmara: relato que escolhe gabinete (vereador ou ouvidoria) abre a demanda já roteada,
+    # antes das regras comerciais e do FAQ. gabinete_do_chamado confirma o destino pelas mensagens.
+    gab = _gabinete_mencionado(c, t)
+    if gab and len(t.split()) >= 3:
+        if gab == 'ouvidoria':
+            prefixo = 'Registrei seu relato e encaminhei direto para a Ouvidoria da Câmara. '
+        else:
+            prefixo = f'Registrei seu relato e encaminhei direto para o gabinete do(a) vereador(a) {_nome_gabinete(c, gab)}. '
+        return _abrir(c, lid, 'precisa', prefixo)
     # 5–7. pedidos que abrem chamado
     if tem(t, HUMANO):
         return _abrir(c, lid, 'pediu_humano')
@@ -367,7 +409,7 @@ def decidir(c, lead, texto, t, primeiro, aberto):
         if not prefixo and len(t.split()) >= 3 and c.lead(lid)['nome'] and c.lead(lid)['urgencia']:
             prefixo = ((cerebro.responder_duvida(c, texto, lid) or '') + ' ').lstrip()
         return _abrir(c, lid, 'venda', prefixo)
-    if tem_palavra(t, PRECISA):
+    if tem_palavra(t, PRECISA) and not encerramento(t, set(t.split())):  # recusa ('não quero cancelar') não é relato
         return _abrir(c, lid, 'precisa')
     # 7a. informações do negócio (só campo preenchido; nunca inventa)
     info = base.resposta_info(c, t)
@@ -434,6 +476,26 @@ def _zerar_falhas(c, lid):
     if e.get('falhas'):
         e['falhas'] = 0
         gravar_estado(c, lid, e)
+
+
+def _gabinete_mencionado(c, t):
+    """Gabinete escolhido na mensagem (nome/alias do vereador, ou 'ouvidoria'). None se não escolheu."""
+    if 'ouvidoria' in t:
+        return 'ouvidoria'
+    for g in c.cfg.get('gabinetes', []):
+        nomes = [g.get('vereador') or ''] + list(g.get('aliases') or [])
+        for n in nomes:
+            n = normalizar(n)
+            if n and re.search(r'\b' + re.escape(n) + r'\b', t):
+                return g['id']
+    return None
+
+
+def _nome_gabinete(c, gid):
+    for g in c.cfg.get('gabinetes', []):
+        if g['id'] == gid:
+            return g.get('vereador') or gid
+    return gid
 
 
 def _abrir(c, lid, motivo, prefixo='', silencioso=None):
@@ -524,6 +586,16 @@ def qualificar(c, lead, e, texto, t):
         elif n is None:
             prod = casar_produto(c, t)
         if prod is None and n != 0:
+            # Câmara: texto livre no menu é a própria mensagem do cidadão (demanda ou dúvida),
+            # não erro de opção. A IA responde e o relato já fica registrado como chamado;
+            # as próximas mensagens seguem com a IA em _duvida_em_espera.
+            if len(palavras) >= 3 and encerramento(t, palavras):
+                gravar_estado(c, lid, {**e, 'falhas': 0})
+                return ['Tudo bem! Se quiser registrar um relato ou tirar uma dúvida, é só mandar mensagem por aqui.']
+            if len(palavras) >= 3:
+                prefixo = ((cerebro.responder_duvida(c, texto, lid)
+                            or cerebro.responder_demanda(c, texto, lid) or '') + ' ').lstrip()
+                return _abrir(c, lid, 'precisa', prefixo)
             return [f'Não achei essa opção. Responda com o número:\n{opcoes_produtos(c)}']
         if prod:
             c.db.execute('UPDATE leads SET interesse=? WHERE id=?', (prod['id'], lid))

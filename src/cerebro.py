@@ -181,6 +181,29 @@ def responder_duvida(c, texto, lead_id=None):
     return r.strip()
 
 
+def responder_demanda(c, texto, lead_id=None):
+    """Resposta da IA no meio de um relato de demanda: acolhe o detalhe novo, confirma o registro e
+    responde perguntas factuais com a base. Usada quando responder_duvida devolve SEM_RESPOSTA porque
+    a mensagem é relato, não pergunta. None se o cérebro estiver desligado ou sem resposta."""
+    if not ligado(c):
+        return None
+    from . import base
+    instr = ('Você é o assistente virtual da Câmara Digital de Monção (demonstração com dados fictícios). '
+             'O cidadão está relatando uma demanda da cidade (buraco, falta de água, iluminação, saúde etc.) e cada '
+             'mensagem dele já fica registrada para a equipe da Câmara acompanhar. Responda em até 3 linhas curtas, '
+             'em português do Brasil, texto simples, sem markdown: mostre que entendeu o que ele disse (cite o '
+             'detalhe principal, como o local), confirme que o relato está registrado e que a equipe da Câmara '
+             'acompanha, e, se ele fez uma pergunta factual, responda usando a base abaixo. Não prometa prazo nem '
+             'retorno de uma pessoa, não invente informação, não diga que vai chamar ou encaminhar ninguém.')
+    usuario = texto
+    if lead_id:
+        usuario = (f'Conversa (mais recente por último):\n{conversa_texto(c, lead_id, 10)}\n\n'
+                   f'Responda à última mensagem do cidadão: {texto}')
+    r = perguntar(c, instr, usuario, base.texto_base(c))
+    if not r or 'SEM_RESPOSTA' in r:
+        return None
+    return r.strip()
+
 
 def ler_json(texto):
     """Objeto JSON de uma resposta do modelo: puro, dentro de ```json```, ou com texto em volta. None se não houver."""

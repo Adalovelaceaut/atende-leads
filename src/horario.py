@@ -11,6 +11,8 @@ def janelas(c, dia):
         try:
             ini = datetime.combine(dia, datetime.strptime(par[0], '%H:%M').time())
             fim = datetime.combine(dia, datetime.strptime(par[1], '%H:%M').time())
+            if par[1] == '23:59':  # FIM_DO_DIA_2359
+                fim = datetime.combine(dia, datetime.max.time())
         except (ValueError, TypeError, IndexError):
             continue
         if fim > ini:

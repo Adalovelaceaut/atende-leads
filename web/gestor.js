@@ -9,7 +9,7 @@
     const el = $('aviso'); el.textContent = t || ''; el.className = 'toast' + (erro ? ' erro' : '');
     clearTimeout(tAviso); if (t) tAviso = setTimeout(() => { el.textContent = ''; }, erro ? 8000 : 3500);
   };
-  const TITULOS = {aovivo: 'Ao vivo', hoje: 'Hoje', leads: 'Leads', base: 'Base de conhecimento', consolidada: 'Base consolidada', aprendizado: 'Aprendizado', cadastros: 'Cadastros', exportar: 'Exportar'};
+  const TITULOS = {aovivo: 'Ao vivo', hoje: 'Hoje', leads: 'Demandas', base: 'Base de conhecimento', consolidada: 'Base consolidada', aprendizado: 'Aprendizado', cadastros: 'Cadastros', exportar: 'Exportar'};
   const nomeColab = id => { const m = (cfg && cfg.equipe || []).find(x => x.id === id); return m ? m.nome : (id || ''); };
   const extremo = () => ((cfg && cfg.prazos) || {}).assumir_extremo_min || 10;
   const vazio = t => '<p class="vazio">' + esc(t) + '</p>';
@@ -43,19 +43,19 @@
         '<span class="espera' + (demais ? ' demais' : '') + '" style="margin-left:auto">' + ic('clock') + esc(AL.dur(ch.minutos)) + '</span></div>' +
         '<p>chamado #' + ch.id + ' · ' + esc(AL.MOTIVO[ch.motivo] || '') + ' · ' + (ch.ofertado_a ? 'oferecido a ' + esc(nomeColab(ch.ofertado_a)) : 'ninguém aceitou ainda') +
         (demais ? ' · <strong class="ruim">esperando demais</strong>' : '') + '</p>' +
-        (ch.silencioso ? '<p class="peq mut">' + ic('spark') + ' chance de venda: o cliente não sabe que alguém vai falar com ele</p>' : '') + transf(ch.id, null) + '</div>';
+        (ch.silencioso ? '<p class="peq mut">' + ic('spark') + ' demanda prioritária: o cidadão não sabe que alguém vai falar com ele</p>' : '') + transf(ch.id, null) + '</div>';
     },
     atendendo: (ch, ext) => {
       const sr = ch.sem_resposta_min, grave = sr != null && sr > ext;
       return '<div class="it' + (grave ? ' ext' : '') + '"><div class="l1">' + ident(ch.lead_id, ch.lead_nome, ch.telefone) + AL.nota(ch.nota) +
         '<span class="dir">aberto há ' + esc(AL.dur(ch.minutos)) + '</span></div><p>com <strong>' + esc(nomeColab(ch.dono)) + '</strong> · chamado #' + ch.id +
         (ch.interesse_nome ? ' · ' + esc(ch.interesse_nome) : '') + '</p>' +
-        (sr != null ? '<p><span class="espera' + (grave ? ' demais' : '') + '">' + ic('clock') + 'cliente sem resposta há ' + esc(AL.dur(sr)) + '</span></p>' : '<p class="ok-t">respondido</p>') +
+        (sr != null ? '<p><span class="espera' + (grave ? ' demais' : '') + '">' + ic('clock') + 'cidadão sem resposta há ' + esc(AL.dur(sr)) + '</span></p>' : '<p class="ok-t">respondido</p>') +
         tempos(ch.tempos) +
         transf(ch.id, ch.dono) + verConversa(ch.lead_id) + '</div>';
     },
     encerrados: ch => '<div class="it"><div class="l1">' + ident(ch.lead_id, ch.lead_nome, ch.telefone) + '<span class="dir">' + esc(AL.hm(ch.fechado_em)) + '</span></div>' +
-      '<p>' + esc(AL.RESULTADO[ch.resultado] || ch.resultado || '—') + (ch.valor ? ' · ' + esc(AL.brl(ch.valor)) : '') + (ch.dono ? ' · ' + esc(nomeColab(ch.dono)) : '') + ' · chamado #' + ch.id + '</p>' +
+      '<p>' + esc(AL.RESULTADO[ch.resultado] || ch.resultado || '—') + (ch.dono ? ' · ' + esc(nomeColab(ch.dono)) : '') + ' · chamado #' + ch.id + '</p>' +
       (voltaram.has(ch.lead_id) ? '<p><span class="sit s-robo">voltou a escrever · o robô está respondendo</span></p>' : '') +
       tempos(ch.tempos) + verConversa(ch.lead_id) + '</div>',
   };
@@ -70,7 +70,7 @@
   function alertaResposta(lista) {
     if (!lista.length) return '';
     const p = lista[0];
-    return '<div class="alerta" role="alert">' + ic('alert') + '<p><strong>' + lista.length + (lista.length === 1 ? ' cliente sem resposta' : ' clientes sem resposta') + ' no atendimento</strong> — ' +
+    return '<div class="alerta" role="alert">' + ic('alert') + '<p><strong>' + lista.length + (lista.length === 1 ? ' cidadão sem resposta' : ' cidadãos sem resposta') + ' no atendimento</strong> — ' +
       esc(p.lead_nome || 'Lead') + ' espera resposta de ' + esc(nomeColab(p.dono)) + ' há ' + esc(AL.dur(p.sem_resposta_min)) + '.</p>' +
       (aba !== 'aovivo' ? '<button type="button" class="btn pri" data-ir="aovivo">Ver no Ao vivo' + ic('arrow') + '</button>' : '') + '</div>';
   }
@@ -106,8 +106,8 @@
   }
   function alerta(lista, comBotao) {
     const ext = extremo(), n = lista.length, pior = lista.slice().sort((a, b) => b.minutos - a.minutos)[0];
-    return '<div class="alerta" role="alert">' + ic('alert') + '<p><strong>' + n + (n === 1 ? ' lead esperando' : ' leads esperando') + ' há mais de ' + esc(AL.dur(ext)) +
-      '</strong> — ' + esc(pior.nome || 'Lead') + ', ' + esc(AL.dur(pior.minutos)) + '. Ninguém assumiu ainda.</p>' +
+    return '<div class="alerta" role="alert">' + ic('alert') + '<p><strong>' + n + (n === 1 ? ' demanda esperando' : ' demandas esperando') + ' há mais de ' + esc(AL.dur(ext)) +
+      '</strong> — ' + esc(pior.nome || 'Cidadão') + ', ' + esc(AL.dur(pior.minutos)) + '. Ninguém assumiu ainda.</p>' +
       (comBotao ? '<button type="button" class="btn pri" data-ir="aovivo">Ver na fila e transferir' + ic('arrow') + '</button>' : '') + '</div>';
   }
 
@@ -151,16 +151,16 @@
     const met = (rot, v) => '<div><dt>' + esc(rot) + '</dt><dd>' + esc(v) + '</dd></div>';
     $('hoje').innerHTML = alertaResposta(g.sem_resposta) + (atrasados.length ? alerta(atrasados.map(ch => ({nome: ch.lead_nome, minutos: ch.minutos})), true) : '') + regua(a) +
       '<dl class="painel metricas">' + met('Leads novos', h.leads_novos) + met('Chamados abertos', h.chamados_abertos) + met('Assumidos', h.assumidos) +
-      met('Vendas', h.vendas) + met('Valor vendido', AL.brl(h.valor_vendido)) + met('Abertos agora', h.abertos_agora) +
+      met('Resolvidas', h.vendas) + met('Em acompanhamento', h.abertos_agora) +
       met('Média p/ assumir', AL.dur(h.tempo_medio_assumir_min)) + met('Maior espera', AL.dur(a.maior_min)) +
       met('Robô conversando na espera (média)', h.tempos && h.tempos.espera_robo_media_min != null ? AL.dur(h.tempos.espera_robo_media_min) : '—') +
       met('Espera sem resposta (média)', h.tempos && h.tempos.espera_sem_resposta_media_min != null ? AL.dur(h.tempos.espera_sem_resposta_media_min) : '—') +
       met('1ª resposta humana (média)', h.tempos && h.tempos.primeira_resposta_media_min != null ? AL.dur(h.tempos.primeira_resposta_media_min) : '—') + '</dl>' +
       '<h2 class="bloco">Por pessoa</h2><div class="painel tab"><table><thead><tr><th>Colaborador</th><th class="num">Assumidos</th><th class="num">Imediatos</th><th class="num">Médios</th>' +
-      '<th class="num">Extremos</th><th class="num">Maior espera</th><th class="num">Vendas</th><th class="num">Valor</th></tr></thead><tbody>' +
+      '<th class="num">Extremos</th><th class="num">Maior espera</th><th class="num">Resolvidas</th></tr></thead><tbody>' +
       h.por_colaborador.map(p => '<tr><td><strong>' + esc(p.nome) + '</strong></td><td class="num">' + p.assumidos + '</td><td class="num">' + p.assumir.imediatos +
         '</td><td class="num">' + p.assumir.medios + '</td><td class="num">' + (p.assumir.extremos ? '<span class="selo st-perdido">' + p.assumir.extremos + '</span>' : 0) +
-        '</td><td class="num">' + esc(AL.dur(p.assumir.maior_min)) + '</td><td class="num">' + p.vendas + '</td><td class="num">' + esc(AL.brl(p.valor)) + '</td></tr>').join('') +
+        '</td><td class="num">' + esc(AL.dur(p.assumir.maior_min)) + '</td><td class="num">' + p.vendas + '</td></tr>').join('') +
       '</tbody></table></div>' +
       '<h2 class="bloco">Agora</h2><div class="grupos-hoje">' + grupoHoje('Robô atendendo', 'spark', g.robo, cartoes.robo, ext, 'Nenhuma conversa só com o robô.') +
       grupoHoje('Esperando atendente', 'inbox', g.espera, cartoes.espera, ext, 'Ninguém esperando.') +
@@ -180,7 +180,7 @@
   const NOTA = {quente: 0, morno: 1, frio: 2};
   const SIT_ORD = {espera: 0, atendendo: 1, robo: 2, encerrado: 3, parado: 4};
   const COLS = [
-    ['nome', 'Lead', l => l.nome || null], ['situacao', 'Situação', l => SIT_ORD[l.situacao] ?? 9], ['status', 'Status', l => NIVEL[l.status] ?? 9],
+    ['nome', 'Cidadão', l => l.nome || null], ['situacao', 'Situação', l => SIT_ORD[l.situacao] ?? 9], ['status', 'Status', l => NIVEL[l.status] ?? 9],
     ['nota', 'Nota', l => NOTA[l.nota] ?? 9], ['telefone', 'Telefone', l => l.telefone || ''], ['colaborador', 'Colaborador', l => l.colaborador ? nomeColab(l.colaborador) : null],
     ['resultado', 'Resultado', l => AL.RESULTADO[l.resultado] || l.resultado || null], ['contato', 'Último contato', l => l.minutos_desde_contato ?? 1e12, 'num'],
     ['conversa', 'Conversa', l => l.minutos_conversa || 0, 'num']];
@@ -202,7 +202,7 @@
         '<td><span class="sit s-' + esc(l.situacao) + '">' + esc(SITUACAO[l.situacao] || l.situacao || '—') + '</span></td><td>' + AL.selo(l.status) +
         (l.retornar_em ? ' <span class="mut peq">' + esc(AL.hora(l.retornar_em)) + '</span>' : '') + '</td><td>' + AL.nota(l.nota) + '</td><td class="nw">' + esc(AL.fone(l.telefone)) +
         '</td><td>' + esc(l.colaborador ? nomeColab(l.colaborador) : '—') + '</td><td>' + esc(AL.RESULTADO[l.resultado] || l.resultado || '—') +
-        (l.valor ? ' · ' + esc(AL.brl(l.valor)) : '') + '</td><td class="num"><span class="contato ' + corContato(l.minutos_desde_contato) + '">' + esc(AL.ha(l.minutos_desde_contato) || '—') + '</span>' +
+        '' + '</td><td class="num"><span class="contato ' + corContato(l.minutos_desde_contato) + '">' + esc(AL.ha(l.minutos_desde_contato) || '—') + '</span>' +
         (l.dia_anterior ? '<br><span class="mut peq">também em ' + esc(AL.ddmm(l.dia_anterior)) + '</span>' : '') + '</td><td class="num mut peq">' + (l.minutos_conversa ? esc(AL.dur(l.minutos_conversa)) : '—') +
         '</td><td><button type="button" class="btn peq" data-ficha="' + l.id + '">Ficha</button></td></tr>').join('') +
       '</tbody></table>';
@@ -218,8 +218,8 @@
     const q = new URLSearchParams();
     ['status', 'situacao', 'contato', 'colab', 'de', 'ate'].forEach(k => { const v = $('fl-' + k).value; if (v) q.set(k === 'colab' ? 'colaborador' : k, v); });
     const ls = await api('GET', '/api/gestor/leads?' + q);
-    $('fl-total').textContent = ls.length + (ls.length === 1 ? ' lead' : ' leads') + ' · filtra ao mudar';
-    $('leads').innerHTML = ls.length ? tabelaLeads(ls, 'leads') : vazio('Nenhum lead neste filtro.');
+    $('fl-total').textContent = ls.length + (ls.length === 1 ? ' demanda' : ' demandas') + ' · filtra ao mudar';
+    $('leads').innerHTML = ls.length ? tabelaLeads(ls, 'leads') : vazio('Nenhuma demanda neste filtro.');
   }
 
   async function ficha(id) {
@@ -231,7 +231,7 @@
       '<p class="mut">' + esc(AL.fone(f.lead.telefone)) + (AL.tempos(f.lead) ? ' · ' + AL.tempos(f.lead) : '') + '</p>' +
       '<h3>Chamados</h3><div class="chs">' + (f.chamados.length ? f.chamados.map(ch => '<div><strong>#' + ch.id + '</strong> ' + esc(AL.MOTIVO[ch.motivo] || '') +
         ' <span class="selo st-' + esc(ch.status) + '">' + esc(AL.CHAMADO[ch.status] || ch.status) + '</span>' +
-        (ch.resultado ? ' · ' + esc(AL.RESULTADO[ch.resultado] || ch.resultado) : '') + (ch.valor ? ' · ' + esc(AL.brl(ch.valor)) : '') + (ch.dono ? ' · ' + esc(nomeColab(ch.dono)) : '') +
+        (ch.resultado ? ' · ' + esc(AL.RESULTADO[ch.resultado] || ch.resultado) : '') + (ch.dono ? ' · ' + esc(nomeColab(ch.dono)) : '') +
         (ch.status === 'fechado' ? ' <button type="button" class="btn peq" data-reabrir="' + ch.id + '">' + ic('reopen') + 'Reabrir</button>' : '') + '</div>').join('') : '<p class="mut">Nenhum chamado.</p>') + '</div>' +
       '<h3>Mensagens</h3><div class="conv">' + (f.mensagens.map(m => AL.bolhaEquipe(m, f.lead.nome)).join('') || '<p class="mut">Sem mensagens.</p>') + '</div>';
     const cv = el.querySelector('.conv'); cv.scrollTop = 1e9;
@@ -337,7 +337,7 @@
         '<div class="z1" style="flex:' + k.sugestao_ok + '"></div><div class="z2" style="flex:' + k.sugestao_editada + '"></div><div class="z3" style="flex:' + k.ignoradas + '"></div></div>' : '') +
       '<span>Sugestão da IA: <strong>' + k.pct_ok + '%</strong> enviada sem editar · <strong>' + k.pct_editadas + '%</strong> editada · <strong>' + k.pct_ignoradas + '%</strong> ignorada · ' +
       (k.livre - k.ignoradas) + ' livres (sem sugestão)</span></div>';
-    $('a-itens').innerHTML = aprItens.length ? '<table><thead><tr><th>Quando</th><th>Cliente disse</th><th>Sugestão da IA</th><th>Vendedor mandou</th><th>Origem</th><th class="num">Diferença</th><th><span class="sr">Ação</span></th></tr></thead><tbody>' +
+    $('a-itens').innerHTML = aprItens.length ? '<table><thead><tr><th>Quando</th><th>Cidadão disse</th><th>Sugestão da IA</th><th>Assessor mandou</th><th>Origem</th><th class="num">Diferença</th><th><span class="sr">Ação</span></th></tr></thead><tbody>' +
       aprItens.map((i, ix) => '<tr><td class="peq">' + esc(AL.hora(i.em)) + '<br>' + esc(i.colaborador_nome || nomeColab(i.colaborador)) + '</td><td>' + esc(i.msg_lead) +
         '</td><td>' + (i.sugestao ? esc(i.sugestao) : '<span class="mut">—</span>') + '</td><td>' + esc(i.enviado) + '</td><td><span class="selo">' + esc(ORIGEM[i.origem] || i.origem) +
         '</span></td><td class="num">' + (i.distancia == null ? '—' : Math.round(i.distancia * 100) + '%') + '</td><td><button type="button" class="btn peq" data-virar="' + ix + '">' + ic('plus') + 'Virar FAQ</button></td></tr>').join('') + '</tbody></table>'
@@ -368,13 +368,13 @@
         : p.tipo === 'horario'
         ? '<label class="campo">Horários (um dia por linha: seg 08:00-18:00; vazio = fechado) <textarea rows="4" data-prop-hor="' + p.id + '">' +
           esc(Object.keys(p.horarios || {}).map(d => d + ' ' + (p.horarios[d] || []).map(j => j[0] + '-' + j[1]).join(', ')).join('\n')) + '</textarea></label>' +
-          '<label class="campo">Texto para o cliente (opcional) <textarea rows="2" data-prop-resp="' + p.id + '">' + esc(p.resposta) + '</textarea></label>'
+          '<label class="campo">Texto para o cidadão (opcional) <textarea rows="2" data-prop-resp="' + p.id + '">' + esc(p.resposta) + '</textarea></label>'
         : p.tipo === 'preco'
         ? '<label class="campo">Preço novo <input data-prop-preco="' + p.id + '" value="' + esc(p.preco_novo) + '" placeholder="R$ 670"></label>' +
           '<label class="campo">Promoção (opcional) <input data-prop-promo="' + p.id + '" value="' + esc(p.promocao) + '" placeholder="Promoção Black"></label>' +
           '<label class="campo">Válida até (opcional) <input type="date" data-prop-val="' + p.id + '" value="' + esc(p.validade) + '"></label>'
         : (p.tipo !== 'info' ? '<label class="campo">Perguntas (uma por linha) <textarea rows="3" data-prop-perg="' + p.id + '">' + esc((p.perguntas || []).join('\n')) + '</textarea></label>' : '') +
-          '<label class="campo">Texto que vai para a base (como o cliente vai ler) <textarea rows="3" data-prop-resp="' + p.id + '">' + esc(p.resposta) + '</textarea></label>') +
+          '<label class="campo">Texto que vai para a base (como o cidadão vai ler) <textarea rows="3" data-prop-resp="' + p.id + '">' + esc(p.resposta) + '</textarea></label>') +
       '</div><div class="previa" data-prop-previa="' + p.id + '" hidden></div>' +
       '<div class="acoes"><button type="button" class="btn pri" data-incorporar="' + p.id + '">' + ic('plus') + 'Revisar e incorporar</button><button type="button" class="btn sutil" data-descartar="' + p.id + '">Descartar</button></div></div>').join('')
       : vazio('Nenhuma proposta nova.')) +
@@ -428,7 +428,7 @@
       const promo = b.promocao || b.validade;
       return 'Antes: ' + (p.atual || '—') + '\nDepois: ' + (b.preco_novo || '?') + (promo ? ' (' + (b.promocao || 'promoção') + (b.validade ? ' até ' + b.validade.split('-').reverse().slice(0, 2).join('/') : '') + '; o preço normal continua valendo depois)' : '');
     }
-    if (p.tipo === 'produto') return 'Cadastros → Produtos → novo: ' + (b.nome || '?') + ' — ' + (b.preco_novo || 'sem preço') + ' · palavras: ' + (b.palavras || []).join(', ');
+    if (p.tipo === 'produto') return 'Cadastros → Assuntos → novo: ' + (b.nome || '?') + ' — ' + (b.preco_novo || 'sem preço') + ' · palavras: ' + (b.palavras || []).join(', ');
     if (p.tipo === 'horario') return 'Antes: ' + (p.atual || '—') + '\nDepois: ' + Object.keys(b.horarios || {}).map(d => d + ' ' + ((b.horarios[d] || []).map(j => j.join('–')).join(' e ') || 'fechado')).join('; ');
     if (p.tipo === 'info') return 'Como fica ' + p.campo + ':\n' + ((p.atual ? p.atual + '\n' : '') + (b.resposta || '').trim());
     if (p.tipo === 'correcao') return 'Antes: ' + (p.atual || '—') + '\nDepois: ' + (b.resposta || '').trim();
@@ -443,7 +443,7 @@
   }
 
   // ---------- Base consolidada ----------
-  const ROT_INFO = {endereco: 'Endereço', pagamento: 'Formas de pagamento', entrega: 'Entrega', garantia: 'Garantia e trocas', site: 'Site', observacoes: 'Observações'};
+  const ROT_INFO = {endereco: 'Endereço', pagamento: 'Canais de atendimento', entrega: 'Funcionamento', garantia: 'Compromissos', site: 'Site', observacoes: 'Observações'};
   async function consolidada() {
     const d = await api('GET', '/api/gestor/base'), s = d.secoes;
     $('bc-texto').textContent = d.texto;
@@ -455,7 +455,7 @@
       bloco('Negócio e horário', '<p><strong>' + esc(s.negocio) + '</strong></p><p>' + esc(s.horario) + '</p>') +
       bloco('Informações', Object.keys(s.info).filter(k => s.info[k]).map(k => '<p><strong>' + esc(ROT_INFO[k] || k) + ':</strong> <span style="white-space:pre-wrap">' + esc(s.info[k]) + '</span></p>').join('') || vazio('Nenhuma informação.')) +
       bloco('Perguntas frequentes', s.faq.map(f => '<p><strong>' + esc(f.perguntas.join(' / ')) + '</strong><br>' + esc(f.resposta) + '</p>').join('') || vazio('Nenhuma pergunta.')) +
-      bloco('Produtos', s.produtos.map(p => '<p><strong>' + esc(p.nome) + '</strong>: ' + esc(p.preco_vigente || 'sem preço informado') +
+      bloco('Assuntos', s.produtos.map(p => '<p><strong>' + esc(p.nome) + '</strong>' +
         (p.preco_promocao && !p.promocao_ativa ? ' <span class="mut">(promoção ' + esc(p.preco_promocao) + ' vencida)</span>' : '') + '</p>').join('') || vazio('Nenhum produto.'));
   }
   async function baixar(rota, nome) {
@@ -486,7 +486,7 @@
 
   // ---------- Cadastros (formulário) ----------
   const DIAS = [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta'], ['qui', 'Quinta'], ['sex', 'Sexta'], ['sab', 'Sábado'], ['dom', 'Domingo']];
-  const PRAZOS = [['oferta_min', 'Oferta: tempo para aceitar', 2], ['alerta_quente_min', 'Alerta de lead quente', 2], ['alerta_normal_min', 'Alerta de lead normal', 5],
+  const PRAZOS = [['oferta_min', 'Oferta: tempo para aceitar', 2], ['alerta_quente_min', 'Alerta de demanda prioritária', 2], ['alerta_normal_min', 'Alerta de demanda normal', 5],
     ['lembrete_min', 'Lembrete de atendimento parado', 30], ['assumir_imediato_min', 'Imediato até', 1], ['assumir_extremo_min', 'Extremo acima de', 10], ['conversa_ativa_h', 'Conversa ativa por (horas)', 24]];
   let eqEd = [], prEd = [], horEd = {}, sujo = false;
   const marcarSujo = () => { sujo = true; $('c-estado').textContent = 'Alterações não salvas.'; };
@@ -508,7 +508,7 @@
         : vazio('Ninguém na equipe.'));
   }
   function renderProdutos() {
-    $('c-produtos').innerHTML = '<div class="linha-f pr-linha cab"><span class="lbl">Nome</span><span class="lbl">Preço</span><span class="lbl">Palavras que indicam interesse</span><span></span></div>' +
+    $('c-produtos').innerHTML = '<div class="linha-f pr-linha cab"><span class="lbl">Nome</span><span class="lbl">Detalhe</span><span class="lbl">Palavras que indicam o assunto</span><span></span></div>' +
       (prEd.length ? prEd.map((p, i) => '<div class="linha-f pr-linha">' +
         '<input data-pr="' + i + '" data-k="nome" value="' + esc(p.nome) + '" placeholder="Nome do produto" aria-label="Nome do produto">' +
         '<input data-pr="' + i + '" data-k="preco" value="' + esc(p.preco || '') + '" placeholder="R$ 0,00" aria-label="Preço de ' + esc(p.nome) + '">' +
@@ -661,7 +661,7 @@
       cfg = await api('GET', '/api/gestor/config');
       (lembrar ? localStorage : sessionStorage).setItem(CHAVE, valor);
       preencherColabs();
-      $('negocio-nav').textContent = cfg.nome; $('logo').textContent = AL.iniciais(cfg.nome);
+      $('negocio-nav').textContent = cfg.nome; AL.logoBrasao($('logo'), cfg.nome);
       $('login').hidden = true; $('painel').hidden = false;
       mostrar('aovivo'); timer = setInterval(() => { if (aba === 'aovivo' || aba === 'hoje') mostrar(); }, 10000);
     } catch (e) {
@@ -962,7 +962,7 @@
     document.querySelectorAll('#atualizar,[data-atualizar]').forEach(x => { x.disabled = true; });
     try {
       await recarregarCfg();
-      $('negocio-nav').textContent = cfg.nome; $('logo').textContent = AL.iniciais(cfg.nome);
+      $('negocio-nav').textContent = cfg.nome; AL.logoBrasao($('logo'), cfg.nome);
       if (CARREGAR[aba]) await CARREGAR[aba]();
       $('atualizado').textContent = 'Atualizado às ' + AL.agoraHM();
       if (window.innerWidth < 1024) aviso($('atualizado').textContent + '.');

@@ -103,17 +103,27 @@
       const p = String(nome || '').trim().split(/\s+/).filter(Boolean);
       return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
     },
-    STATUS: {em_atendimento: 'em atendimento', retornar: 'retornar', negociando: 'negociando', novo: 'novo',
-      ganho: 'ganho', perdido: 'perdido', invalido: 'inválido'},
+    // Brasão oficial da Câmara no lugar do monograma; se a imagem falhar, ficam as iniciais.
+    logoBrasao(el, nome) {
+      el.textContent = AL.iniciais(nome);
+      const img = new Image();
+      img.src = '/web/midia/brasao.png';
+      img.alt = 'Brasão da Câmara de Monção';
+      img.style.cssText = 'width:100%;height:100%;object-fit:contain';
+      img.onload = () => { el.textContent = ''; el.appendChild(img); };
+    },
+    STATUS: {em_atendimento: 'em atendimento', retornar: 'retornar', negociando: 'em acompanhamento', novo: 'novo',
+      ganho: 'resolvido', perdido: 'encerrado', invalido: 'inválido'},
     COLAB: {livre: 'livre', ocupado: 'ocupado', fora: 'fora', atendendo: 'atendendo'},
     CHAMADO: {aguardando: 'aguardando', alerta: 'em alerta', atendendo: 'em atendimento', fechado: 'fechado'},
-    MOTIVO: {pediu_humano: 'pediu humano', venda: 'chance de venda', precisa: 'precisa de atenção', retomada: 'retomada', gestor: 'passado pelo gestor'},
-    RESULTADO: {vendeu: 'vendeu', retornar: 'retornar', negociando: 'negociando', sem_interesse: 'sem interesse',
+    MOTIVO: {pediu_humano: 'pediu humano', venda: 'prioridade do gabinete', precisa: 'precisa de atenção', retomada: 'retomada', gestor: 'passado pelo gestor'},
+    RESULTADO: {vendeu: 'resolvido', retornar: 'retornar', negociando: 'em acompanhamento', sem_interesse: 'arquivado',
       invalido: 'inválido', apagado: 'apagado', devolvido: 'devolvido ao assistente'},
     selo(st) { return '<span class="selo st-' + esc(st) + '">' + esc(AL.STATUS[st] || st) + '</span>'; },
     nota(n) {
-      if (!n) return '';
-      return '<span class="selo n-' + esc(n) + '">' + (n === 'quente' ? AL.ic('flame') : '') + esc(n) + '</span>';
+      if (!n || n === 'frio') return '';  // 'frio' = cidadão comum, sem selo
+      const rotulo = n === 'quente' ? AL.ic('flame') + 'prioritário' : (n === 'morno' ? 'acompanhando' : n);
+      return '<span class="selo n-' + esc(n) + '">' + rotulo + '</span>';
     },
     ponto(st) { return '<span class="dot d-' + esc(st) + '" aria-hidden="true"></span>'; },
     // minutos → "45 s", "2 min 40 s", "12 min", "12 h 21 min"

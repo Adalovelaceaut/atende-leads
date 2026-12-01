@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="marinho"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Câmara Digital de Monção — Página do gabinete (demonstração)</title>
+<link rel="stylesheet" href="/web/style.css">
+<style>
+body{margin:0;font-family:var(--corpo);background:var(--bg);color:var(--tinta)}
+.pag{max-width:860px;margin:0 auto;padding:16px}
+.barra{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mono{width:40px;height:40px;border-radius:50%;background:#f0a500;color:#1a1206;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--titulo);flex:none}
+h1{font-family:var(--titulo);font-size:21px;margin:0}
+.sub{color:var(--mut);font-size:13px}
+.abas{display:flex;gap:10px;margin:14px 0 4px;flex-wrap:wrap;align-items:center}
+.abas select{border:1px solid var(--linha);background:var(--sup);color:var(--tinta);border-radius:10px;padding:8px 12px;font-size:13.5px;font-family:var(--corpo);max-width:100%}
+.secao{font-family:var(--titulo);font-size:15px;letter-spacing:.06em;margin:22px 0 4px;color:#f0a500;text-transform:uppercase}
+.secao-desc{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.card{background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:12px 14px}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.qtd{background:#f0a500;color:#1a1206;border-radius:999px;font-size:11px;font-weight:700;padding:2px 8px;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px;margin-top:4px}
+.peq{font-size:11.5px}
+.rasc{background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;margin:10px 0}
+.rasc h3{font-family:var(--titulo);font-size:16px;margin:8px 0 6px}
+.rasc p{font-size:13.5px;margin:6px 0;line-height:1.45}
+.rasc-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--sup2);border:1px solid var(--linha);border-radius:6px;font-size:11px;font-weight:700;padding:3px 8px;letter-spacing:.04em}
+.tag-ia{background:#f0a50022;border:1px solid #f0a500;color:#f0a500;border-radius:999px;font-size:10.5px;font-weight:700;padding:2px 9px}
+.trilha{display:flex;flex-wrap:wrap;gap:4px 0;margin:12px 0 4px}
+.passo{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);margin-right:10px}
+.passo i{width:10px;height:10px;border-radius:50%;border:2px solid var(--linha);display:inline-block}
+.passo.feito{color:var(--tinta)}
+.passo.feito i{background:#f0a500;border-color:#f0a500}
+table{width:100%;border-collapse:collapse;background:var(--sup);border-radius:12px;overflow:hidden}
+.tblwrap{overflow-x:auto;border-radius:12px;-webkit-overflow-scrolling:touch}
+.tblwrap table{min-width:600px}
+th,td{padding:8px 10px;font-size:12.5px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+th{background:var(--sup2);font-size:11.5px;color:var(--mut)}
+td.n,th.n{text-align:right}
+.pill{border-radius:999px;font-size:10.5px;font-weight:700;padding:2px 9px;white-space:nowrap}
+.pill.ok{background:#2e7d3233;color:#7bd88f}
+.pill.warn{background:#f0a50033;color:#f0a500}
+.pill.venc{background:#c6282833;color:#ef7b7b}
+b.warn{color:#f0a500} b.venc{color:#ef7b7b}
+ul.lembr{margin:0;padding-left:0;list-style:none}
+ul.lembr li{background:var(--sup);border:1px solid var(--linha);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:13px}
+footer{margin-top:24px;color:var(--mut);font-size:12px;text-align:center;border-top:1px solid var(--linha);padding-top:12px}
+.oculto{display:none}
+</style></head><body><div class="pag">
+<header class="barra"><span class="mono" id="monoF">CM</span><img src="/web/midia/brasao.png" alt="Brasão de Monção" style="display:none;width:42px;height:auto" onload="this.style.display='block';document.getElementById('monoF').style.display='none'"><div><h1>Câmara Digital de Monção · Página do gabinete</h1>
+<span class="sub">Câmara Digital de Monção · trabalho dos gabinetes · demonstração</span></div></header>
+<div class="abas" id="abas">
+<label for="selgab" style="font-size:13px;color:var(--mut)">Espaço do gabinete:</label>
+<select id="selgab">
+<option value="geral">Visão geral (todos os gabinetes)</option>
+<option value='daerlio'>Gabinete Ver. Daerlio — atend. Ana e Rafa</option>
+<option value='lindolene'>Gabinete Ver.ª Lindolene — atend. Bia e Rui</option>
+<option value='moizaniel'>Gabinete Ver. Moizaniel — atend. Téo</option>
+<option value='luis-alfredo'>Gabinete Ver. Luís Alfredo — atend. Zeca</option>
+<option value='amorim'>Gabinete Ver. Amorim — atend. Lía</option>
+<option value='chapreu'>Gabinete Ver. Chapreu — atend. Nando</option>
+<option value='chixolinha'>Gabinete Ver. Chixolinha — atend. Mara</option>
+<option value='dr-abrao-muniz'>Gabinete Ver. Dr. Abrão Muniz — atend. Ivo</option>
+<option value='dr-anderson-carvalho'>Gabinete Ver. Dr. Anderson Carvalho — atend. Sol</option>
+<option value='flavio-campos'>Gabinete Ver. Flávio Campos — atend. Du</option>
+<option value='junior-da-pesca'>Gabinete Ver. Junior da Pesca — atend. Kiko</option>
+<option value='nonato-do-sindicato'>Gabinete Ver. Nonato do Sindicato — atend. Dani</option>
+<option value='uerickson-do-castelo'>Gabinete Ver. Uerickson do Castelo — atend. Léo</option>
+</select>
+</div>
+<p class="secao-desc">Cada gabinete tem seu espaço e seus próprios assessores; a visão geral soma todos. Escolha um gabinete para ver só as demandas, protocolos e rascunhos dele. Dados fictícios de demonstração.</p>
+
+<div class="secao">Legislar</div>
+<p class="secao-desc">As demandas que chegam pelo chat viram pauta: agrupadas por assunto e bairro, o assistente virtual redige o <b>rascunho</b> da propositura (indicação, requerimento ou projeto de lei) — sempre para o vereador revisar antes de protocolar. Não é parecer jurídico.</p>
+
+<h2 style="font-family:var(--titulo);font-size:15px;margin:12px 0 8px">Demandas agrupadas (do canal do cidadão)</h2>
+<div class="cards"><div class='gitem card' data-gab='daerlio'><div class='card-top'><b>Falta d'&aacute;gua recorrente</b><span class='qtd'>2 pedidos</span></div><div class='mut'>Bairro Centro</div><div class='mut peq'>2 manifesta&ccedil;&otilde;es no canal do gabinete</div></div><div class='gitem card' data-gab='lindolene'><div class='card-top'><b>Ilumina&ccedil;&atilde;o apagada</b><span class='qtd'>2 pedidos</span></div><div class='mut'>Pra&ccedil;a Presidente Kennedy</div><div class='mut peq'>2 manifesta&ccedil;&otilde;es no canal do gabinete</div></div><div class='gitem card' data-gab='moizaniel'><div class='card-top'><b>Rua esburacada</b><span class='qtd'>1 pedido</span></div><div class='mut'>Rua do Porto</div><div class='mut peq'>1 manifesta&ccedil;&atilde;o no canal do gabinete</div></div><div class='gitem card' data-gab='moizaniel'><div class='card-top'><b>Atendimento na UBS</b><span class='qtd'>1 pedido</span></div><div class='mut'>Bairro S&atilde;o Benedito</div><div class='mut peq'>1 manifesta&ccedil;&atilde;o no canal do gabinete</div></div><div class='gitem card' data-gab='uerickson-do-castelo'><div class='card-top'><b>Estrada de acesso ao povoado</b><span class='qtd'>1 pedido</span></div><div class='mut'>Povoado Santa Luzia</div><div class='mut peq'>1 manifesta&ccedil;&atilde;o no canal do gabinete</div></div><div class='gitem card' data-gab='uerickson-do-castelo'><div class='card-top'><b>Poste com fia&ccedil;&atilde;o solta</b><span class='qtd'>1 pedido</span></div><div class='mut'>Alto Bonito</div><div class='mut peq'>1 manifesta&ccedil;&atilde;o no canal do gabinete</div></div><div class='gitem card' data-gab='chixolinha'><div class='card-top'><b>Lixo acumulado</b><span class='qtd'>1 pedido</span></div><div class='mut'>Santa Terezinha</div><div class='mut peq'>1 manifesta&ccedil;&atilde;o no canal do gabinete</div></div><div class='gitem card' data-gab='chixolinha'><div class='card-top'><b>Mutir&atilde;o de sa&uacute;de</b><span class='qtd'>1 pedido</span></div><div class='mut'>Centro</div><div class='mut peq'>1 manifesta&ccedil;&atilde;o no canal do gabinete</div></div><div class='gitem card' data-gab='luis-alfredo'><div class='card-top'><b>Limpeza p&uacute;blica</b><span class='qtd'>1 pedido</span></div><div class='mut'>Mercado Municipal</div><div class='mut peq'>1 manifesta&ccedil;&atilde;o no canal do gabinete</div></div></div>
+
+<h2 style="font-family:var(--titulo);font-size:15px;margin:16px 0 8px">Rascunhos de proposituras</h2>
+<div class='gitem rasc' data-gab='lindolene'><div class='rasc-head'><span class='badge'>INDICA&Ccedil;&Atilde;O</span><span class='mut'>nº ___/2026</span><span class='tag-ia'>rascunho gerado por IA - para revis&atilde;o</span></div><h3>Ilumina&ccedil;&atilde;o da Pra&ccedil;a Presidente Kennedy</h3><p class='em'><b>Ementa:</b> Solicita a recuperação da iluminação pública da Praça Presidente Kennedy, no Centro de Monção.</p><p><b>Fundamenta&ccedil;&atilde;o:</b> </p><p>O canal de atendimento do gabinete recebeu duas manifesta&ccedil;&otilde;es de moradores sobre a ilumina&ccedil;&atilde;o da pra&ccedil;a. A praça é um ponto de encontro da comunidade. Moradores relatam insegurança à noite devido à iluminação deficiente.</p><p>Indica-se ao Chefe do Executivo municipal que, por meio do setor responsável, providencie a avaliação e a recuperação da iluminação pública da Praça Presidente Kennedy, no Centro de Monção, com os reparos necessários para melhorar a visibilidade e a segurança de quem utiliza o local.</p><div class='trilha'><span class='passo feito'><i></i>Rascunho pronto</span><span class='passo '><i></i>Revis&atilde;o do(a) vereador(a)</span><span class='passo '><i></i>Protocolo</span><span class='passo '><i></i>Comiss&atilde;o</span><span class='passo '><i></i>Plen&aacute;rio</span></div><div class='mut peq'>Tramita&ccedil;&atilde;o simulada para demonstra&ccedil;&atilde;o. Origem do texto: assistente virtual.</div></div><div class='gitem rasc' data-gab='daerlio'><div class='rasc-head'><span class='badge'>REQUERIMENTO</span><span class='mut'>nº ___/2026</span><span class='tag-ia'>rascunho gerado por IA - para revis&atilde;o</span></div><h3>Informa&ccedil;&otilde;es sobre a falta d'&aacute;gua no Centro</h3><p class='em'><b>Ementa:</b> Solicita informações ao Chefe do Executivo sobre interrupções no abastecimento de água no Bairro Centro de Monção.</p><p><b>Fundamenta&ccedil;&atilde;o:</b> </p><p>O canal do gabinete recebeu tr&ecirc;s relatos de moradores sobre interrup&ccedil;&otilde;es no abastecimento de &aacute;gua no Bairro Centro.</p><p>A falta de água prejudica as atividades diárias da população.</p><p>Solicitam-se esclarecimentos ao Chefe do Executivo para informar os moradores.</p><p>1. Quais são as causas das interrupções relatadas?</p><p>2. Qual é o prazo previsto para a normalização do abastecimento?</p><p>3. Quais medidas estão programadas para resolver o problema e evitar novas interrupções?</p><div class='trilha'><span class='passo feito'><i></i>Rascunho pronto</span><span class='passo feito'><i></i>Revis&atilde;o do(a) vereador(a)</span><span class='passo '><i></i>Protocolo</span><span class='passo '><i></i>Comiss&atilde;o</span><span class='passo '><i></i>Plen&aacute;rio</span></div><div class='mut peq'>Tramita&ccedil;&atilde;o simulada para demonstra&ccedil;&atilde;o. Origem do texto: assistente virtual.</div></div><div class='gitem rasc' data-gab='moizaniel'><div class='rasc-head'><span class='badge'>PROJETO DE LEI</span><span class='mut'>nº ___/2026</span><span class='tag-ia'>rascunho gerado por IA - para revis&atilde;o</span></div><h3>Programa de Manuten&ccedil;&atilde;o Preventiva de Vias e Pra&ccedil;as</h3><p class='em'><b>Ementa:</b> Institui o Programa Municipal de Manutenção Preventiva de Vias e Praças de Monção (MA).</p><p>Art. 1&ordm; Fica institu&iacute;do o Programa Municipal de Manuten&ccedil;&atilde;o Preventiva de Vias e Pra&ccedil;as, para prevenir buracos, superf&iacute;cies escorregadias e outros riscos &agrave; circula&ccedil;&atilde;o.</p><p>Art. 2&ordm; O programa ter&aacute; como diretrizes a vistoria peri&oacute;dica, o planejamento da manuten&ccedil;&atilde;o e a prioridade aos locais com maior risco de acidentes.</p><p>Art. 3&ordm; Esta Lei entra em vigor na data de sua publica&ccedil;&atilde;o.</p><p><b>Justifica&ccedil;&atilde;o:</b> Relatos de ruas escorregadias e buracos mostram a necessidade de prevenir acidentes e melhorar a circulação. A manutenção preventiva pode reduzir danos e conservar os espaços públicos.</p><div class='trilha'><span class='passo feito'><i></i>Rascunho pronto</span><span class='passo feito'><i></i>Revis&atilde;o do(a) vereador(a)</span><span class='passo feito'><i></i>Protocolo</span><span class='passo '><i></i>Comiss&atilde;o</span><span class='passo '><i></i>Plen&aacute;rio</span></div><div class='mut peq'>Tramita&ccedil;&atilde;o simulada para demonstra&ccedil;&atilde;o. Origem do texto: assistente virtual.</div></div>
+
+<div class="secao">Fiscalizar</div>
+<p class="secao-desc">Cada encaminhamento à Prefeitura vira um protocolo com prazo. O gabinete cobra a resposta, recebe alerta de vencimento e acompanha o histórico por assunto e bairro.</p>
+
+<h2 style="font-family:var(--titulo);font-size:15px;margin:12px 0 8px">Protocolos com a Prefeitura</h2>
+<div class='tblwrap'><table><tr><th>Protocolo</th><th>Assunto</th><th>Local</th><th>Enviado</th><th>Prazo</th><th>Situa&ccedil;&atilde;o</th><th>Status</th></tr><tr class='gitem' data-gab='daerlio'><td><b>REQ 012/2026</b></td><td>Falta d'&aacute;gua</td><td>Bairro Centro</td><td>27/11</td><td>15/12</td><td><b class='warn'>4d restantes</b></td><td><span class='pill warn'>vence em breve</span></td></tr><tr class='gitem' data-gab='lindolene'><td><b>IND 034/2026</b></td><td>Ilumina&ccedil;&atilde;o p&uacute;blica</td><td>Pra&ccedil;a Pres. Kennedy</td><td>05/12</td><td>05/01</td><td>21d restantes</td><td><span class='pill ok'>no prazo</span></td></tr><tr class='gitem' data-gab='moizaniel'><td><b>OF 007/2026</b></td><td>Rua escorregadia</td><td>Rua do Porto</td><td>10/10</td><td>10/11</td><td><b class='venc'>36d de atraso</b></td><td><span class='pill venc'>aguardando resposta</span></td></tr><tr class='gitem' data-gab='chixolinha'><td><b>IND 035/2026</b></td><td>Mutir&atilde;o de sa&uacute;de</td><td>Centro</td><td>08/12</td><td>08/01</td><td>24d restantes</td><td><span class='pill ok'>no prazo</span></td></tr><tr class='gitem' data-gab='luis-alfredo'><td><b>REQ 011/2026</b></td><td>Limpeza p&uacute;blica</td><td>Mercado Municipal</td><td>02/12</td><td>02/01</td><td>&mdash;</td><td><span class='pill ok'>respondido em 08/12</span></td></tr></table></div>
+
+<h2 style="font-family:var(--titulo);font-size:15px;margin:16px 0 8px">Hist&oacute;rico por assunto</h2>
+<table><tr><th>Assunto</th><th class="n">Encaminhamentos</th><th class="n">Respondidos</th></tr><tr><td>Abastecimento de &aacute;gua</td><td class='n'>3</td><td class='n'>1</td></tr><tr><td>Ilumina&ccedil;&atilde;o p&uacute;blica</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Vias e pra&ccedil;as</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Sa&uacute;de</td><td class='n'>2</td><td class='n'>1</td></tr><tr><td>Limpeza p&uacute;blica</td><td class='n'>2</td><td class='n'>1</td></tr></table>
+
+<h2 style="font-family:var(--titulo);font-size:15px;margin:16px 0 8px">Lembretes de pauta e sessões</h2>
+<ul class="lembr"><li class='gitem' data-gab='*'>Sess&atilde;o ordin&aacute;ria (simulada) - ter&ccedil;a e quinta, 15h. Pr&oacute;xima: quinta, 17/12.</li><li class='gitem' data-gab='daerlio'>REQ 012/2026 (falta d'&aacute;gua) vence em 4 dias (15/12) - cobrar resposta da Prefeitura.</li><li class='gitem' data-gab='moizaniel'>OF 007/2026 (rua escorregadia) aguarda resposta h&aacute; 36 dias - reiterar cobran&ccedil;a.</li><li class='gitem' data-gab='*'>Levar rascunhos revisados ao protocolo at&eacute; sexta, 18/12, para entrar na pauta da pr&oacute;xima sess&atilde;o.</li></ul>
+
+<footer>P&aacute;gina de demonstra&ccedil;&atilde;o atualizada em 11/12/2026. Protocolos, prazos, demandas e rascunhos s&atilde;o fict&iacute;cios.<br>
+Brasão: site oficial da Câmara de Monção (cmmoncao.ma.gov.br).<br>
+Os rascunhos de propositura s&atilde;o texto de apoio gerado por IA (assistente virtual) e exigem revis&atilde;o do vereador antes de qualquer uso oficial.</footer>
+</div>
+<script>
+document.getElementById('selgab').addEventListener('change',function(){
+  var g=this.value;
+  document.querySelectorAll('.gitem').forEach(function(el){
+    var dg=el.getAttribute('data-gab');
+    el.classList.toggle('oculto', g!=='geral' && dg!==g && dg!=='*');
+  });
+});
+</script>
+</body></html>

@@ -417,8 +417,8 @@ def comando_fechar(c, colab, resto):
 
 # ---------- consultas ----------
 def pode_ver(c, colab, lead_id):
-    for ch in c.db.execute('SELECT ofertado_a, dono, status, recusaram FROM chamados WHERE lead_id=?', (lead_id,)):
-        if ch['ofertado_a'] == colab or ch['dono'] == colab or ch['status'] == 'alerta':
+    for ch in c.db.execute('SELECT * FROM chamados WHERE lead_id=?', (lead_id,)):
+        if ch['ofertado_a'] == colab or ch['dono'] == colab or (ch['status'] == 'alerta' and chamados.do_meu_gabinete(c, colab, ch)):
             return True
         if colab in chamados.recusaram(ch):
             return True

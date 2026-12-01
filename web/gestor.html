@@ -25,7 +25,7 @@
     <div class="marca"><span class="logo" id="logo" aria-hidden="true">·</span><div><b id="negocio-nav">Negócio</b><span>Painel do gestor</span></div></div>
     <button role="tab" id="t-aovivo" aria-controls="p-aovivo" data-aba="aovivo" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-live"/></svg>Ao vivo<em id="nav-fila" hidden></em></button>
     <button role="tab" id="t-hoje" aria-controls="p-hoje" data-aba="hoje" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Hoje</button>
-    <button role="tab" id="t-leads" aria-controls="p-leads" data-aba="leads" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Leads</button>
+    <button role="tab" id="t-leads" aria-controls="p-leads" data-aba="leads" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Demandas</button>
     <button role="tab" id="t-base" aria-controls="p-base" data-aba="base" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Base de conhecimento</button>
     <button role="tab" id="t-consolidada" aria-controls="p-consolidada" data-aba="consolidada" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Base consolidada</button>
     <button role="tab" id="t-aprendizado" aria-controls="p-aprendizado" data-aba="aprendizado" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Aprendizado</button>
@@ -61,7 +61,7 @@
       <section id="p-leads" role="tabpanel" aria-labelledby="t-leads" data-painel="leads" hidden>
         <form id="form-filtro" class="filtros">
           <label class="campo">Status <select id="fl-status"><option value="">Todos</option><option value="novo">Novo</option><option value="em_atendimento">Em atendimento</option>
-            <option value="negociando">Negociando</option><option value="retornar">Retornar</option><option value="ganho">Ganho</option><option value="perdido">Perdido</option><option value="invalido">Inválido</option></select></label>
+            <option value="negociando">Em acompanhamento</option><option value="retornar">Retornar</option><option value="ganho">Resolvido</option><option value="perdido">Encerrado</option><option value="invalido">Inválido</option></select></label>
           <label class="campo">Situação <select id="fl-situacao"><option value="">Todas</option><option value="robo">Robô atendendo</option><option value="espera">Esperando atendente</option>
             <option value="atendendo">Em atendimento</option><option value="encerrado">Encerrado</option><option value="parado">Sem conversa ativa</option></select></label>
           <label class="campo">Último contato <select id="fl-contato"><option value="">Qualquer</option><option value="1h">Menos de 1 h</option><option value="24h">Últimas 24 h</option>
@@ -98,7 +98,7 @@
           <p class="previa" id="i-horario-gerado"></p>
           <div class="grade2">
             <label class="campo">Endereço <textarea id="i-endereco" rows="2"></textarea></label>
-            <label class="campo">Formas de pagamento <textarea id="i-pagamento" rows="2"></textarea></label>
+            <label class="campo">Canais de atendimento <textarea id="i-pagamento" rows="2"></textarea></label>
             <label class="campo">Entrega <textarea id="i-entrega" rows="2"></textarea></label>
             <label class="campo">Garantia e trocas <textarea id="i-garantia" rows="2"></textarea></label>
           </div>
@@ -140,7 +140,7 @@
         </fieldset>
         <div class="salvar"><span class="mut">Salve antes de testar mudanças.</span><button id="salvar-base" class="btn pri" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Salvar base de conhecimento</button></div>
         <fieldset class="painel form-sec bloco"><legend>Testar</legend>
-          <p class="mut">Escreva como o cliente escreveria. Mostra o que o agente responderia agora (nada é gravado).</p>
+          <p class="mut">Escreva como o cidadão escreveria. Mostra o que o agente responderia agora (nada é gravado).</p>
           <form id="form-testar" class="escrever"><label for="t-texto" class="sr">Mensagem de teste</label><input id="t-texto" placeholder="que hora tem atendimento humano?" required>
             <button class="btn pri" type="submit"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Testar</button></form>
           <div id="t-resultado" class="teste-res conv"></div>
@@ -152,7 +152,7 @@
         <div class="aba-acoes"><button type="button" class="btn sutil" data-atualizar="consolidada"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Atualizar esta aba</button></div>
         <p class="mut" style="margin-bottom:14px;max-width:72ch">O texto exato que a IA recebe, organizado por seção, e os conflitos que as regras acharam (horário, preço, promoção vencida, FAQ repetido, recado interno). Baixe para revisar fora daqui e importe de volta: a prévia mostra o que muda antes de gravar.</p>
         <fieldset class="painel form-sec chat-base" id="bc-chat"><legend>Perguntar à base</legend>
-          <p class="mut peq" style="max-width:72ch">Pergunte como um cliente perguntaria. A resposta usa só o que está na base e diz de qual seção veio; o que faltar vira um rascunho de proposta. A conversa não é gravada.</p>
+          <p class="mut peq" style="max-width:72ch">Pergunte como um cidadão perguntaria. A resposta usa só o que está na base e diz de qual seção veio; o que faltar vira um rascunho de proposta. A conversa não é gravada.</p>
           <div class="conv" id="bc-conv" aria-live="polite"><p class="vazio">Ex.: “vocês entregam no sábado?”, “quanto custa o plano anual?”</p></div>
           <div class="painel form-prop" id="bc-prop" hidden></div>
           <form id="form-chat" class="escrever"><label for="bc-pergunta" class="sr">Pergunta para a base</label><input id="bc-pergunta" placeholder="Pergunte à base…" autocomplete="off" required maxlength="1000">
@@ -170,7 +170,7 @@
         <details class="painel form-sec"><summary>Texto exato que a IA recebe</summary><pre id="bc-texto" class="previa"></pre></details>
       </section>
       <section id="p-aprendizado" role="tabpanel" aria-labelledby="t-aprendizado" data-painel="aprendizado" hidden>
-        <p class="mut" style="margin-bottom:12px;max-width:72ch">Cada resposta da equipe a uma mensagem do cliente: o que o cliente disse, o que a IA sugeriu e o que o vendedor mandou.</p>
+        <p class="mut" style="margin-bottom:12px;max-width:72ch">Cada resposta da equipe a uma mensagem do cidadão: o que o cidadão disse, o que a IA sugeriu e o que o vendedor mandou.</p>
         <form id="form-apr" class="filtros">
           <label class="campo">De <input id="a-de" type="date"></label>
           <label class="campo">Até <input id="a-ate" type="date"></label>
@@ -204,7 +204,7 @@
           </fieldset>
           <fieldset class="painel form-sec"><legend>Aparência do chat do lead</legend>
             <div class="linha-campos">
-              <label class="campo">Tema <select id="c-tema"><option value="claro">Claro</option><option value="escuro">Escuro (INEMA)</option><option value="marinho">Marinho</option></select></label>
+              <label class="campo">Tema <select id="c-tema"><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="marinho">Marinho</option></select></label>
               <div class="campo"><span id="c-cor-rot">Cor de destaque (opcional)</span>
                 <div class="cor-campo"><input type="color" id="c-cor-pick" aria-labelledby="c-cor-rot"><input id="c-cor" placeholder="#FACC15" maxlength="7" aria-labelledby="c-cor-rot">
                   <button type="button" class="btn sutil peq" id="c-cor-limpar">Sem cor</button></div></div>
@@ -222,9 +222,9 @@
           <div class="linhas" id="c-equipe"></div>
           <p class="mut peq">Código de acesso: 12+ caracteres, diferente para cada pessoa. Use "gerar novo" e passe o código à pessoa por um canal seguro.</p>
         </fieldset>
-        <fieldset class="painel form-sec"><legend>Produtos <button type="button" class="btn" id="pr-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Produto</button></legend>
+        <fieldset class="painel form-sec"><legend>Assuntos <button type="button" class="btn" id="pr-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Assunto</button></legend>
           <div class="linhas" id="c-produtos"></div>
-          <p class="mut peq">Palavras separadas por vírgula: quando o cliente escreve uma delas, o agente entende o interesse. O agente só fala preço que estiver aqui.</p>
+          <p class="mut peq">Palavras separadas por vírgula: quando o cidadão escreve uma delas, o assistente entende o assunto. O assistente só fala o detalhe que estiver aqui.</p>
         </fieldset>
         <div class="grade2">
           <fieldset class="painel form-sec"><legend>Horários de atendimento humano</legend>
@@ -236,15 +236,15 @@
             <p class="previa" id="c-prazos-previa"></p>
           </fieldset>
           <fieldset class="painel form-sec"><legend>Robô</legend>
-            <label class="check"><input type="checkbox" id="c-robo-assume"> Se ninguém assumir, o robô avisa o cliente e segue conversando com ele</label>
+            <label class="check"><input type="checkbox" id="c-robo-assume"> Se ninguém assumir, o assistente virtual avisa o cidadão e segue conversando com ele</label>
             <label class="campo" style="max-width:260px">Depois de quantos minutos de espera <input type="number" min="1" step="1" inputmode="numeric" id="c-robo-min" value="10"></label>
             <p class="mut peq">O chamado continua na fila: quando alguém ficar livre, assume a conversa. Cada atendente também pode ligar "Robô responde por mim" no painel da equipe (e você liga ou desliga por ele no Ao vivo).</p>
           </fieldset>
           <fieldset class="painel form-sec"><legend>Alertas e permissões da equipe</legend>
-            <label class="check"><input type="checkbox" id="c-bip-quente"> Bip repetido no painel da equipe enquanto um cliente quente espera alguém assumir</label>
+            <label class="check"><input type="checkbox" id="c-bip-quente"> Bip repetido no painel da equipe enquanto um cidadão prioritário espera alguém assumir</label>
             <label class="campo" style="max-width:260px">Repetir a cada quantos segundos <input type="number" min="5" max="600" step="1" inputmode="numeric" id="c-bip-s" value="20"></label>
             <label class="check"><input type="checkbox" id="c-perfil-livre"> O atendente muda o próprio nome e telefone sem precisar da minha aprovação</label>
-            <p class="mut peq">O cartão do cliente quente fica vermelho e pulsa de qualquer jeito. O som só toca no navegador onde o atendente já clicou em algo (regra do navegador).</p>
+            <p class="mut peq">O cartão do cidadão prioritário fica vermelho e pulsa de qualquer jeito. O som só toca no navegador onde o atendente já clicou em algo (regra do navegador).</p>
           </fieldset>
         </div>
         <div class="salvar"><span class="mut" id="c-estado">Nenhuma alteração.</span><button id="salvar" class="btn pri" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Salvar cadastros</button></div>
@@ -253,9 +253,9 @@
       <!-- EXPORTAR -->
       <section id="p-exportar" role="tabpanel" aria-labelledby="t-exportar" data-painel="exportar" hidden>
         <div class="painel pad" style="max-width:560px;display:grid;gap:12px">
-          <h2>Exportar leads</h2>
-          <p class="mut">Baixe todos os leads numa planilha CSV (UTF-8), com status, nota, interesse, colaborador, resultado e valor.</p>
-          <div><button id="exportar" class="btn pri" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Baixar leads.csv</button></div>
+          <h2>Exportar demandas</h2>
+          <p class="mut">Baixe todas as demandas numa planilha CSV (UTF-8), com status, nota, assunto, gabinete e resultado.</p>
+          <div><button id="exportar" class="btn pri" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Baixar demandas.csv</button></div>
         </div>
       </section>
     </main>

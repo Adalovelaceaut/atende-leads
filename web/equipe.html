@@ -39,12 +39,12 @@
   <nav class="eq-nav" id="eq-nav" hidden>
     <div class="abas" role="tablist" aria-label="Seções do painel">
       <button type="button" role="tab" data-vista="atender" aria-selected="true">Atender <span class="cont" id="nv-atender" hidden></span></button>
-      <button type="button" role="tab" data-vista="clientes" aria-selected="false" tabindex="-1">Meus clientes</button>
+      <button type="button" role="tab" data-vista="clientes" aria-selected="false" tabindex="-1">Meus atendimentos</button>
       <button type="button" role="tab" data-vista="equipe" aria-selected="false" tabindex="-1">Equipe</button>
     </div>
     <div class="nav-dir">
-      <button type="button" class="btn sutil interr" id="robo-mim" aria-pressed="false" title="Quando ligado, o assistente responde as dúvidas dos seus clientes enquanto você não responde. Você continua vendo tudo."><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>Robô responde por mim</span><b class="estado">desligado</b></button>
-      <button type="button" class="btn sutil" id="avisos" title="Aviso no navegador e som quando chegar cliente para você ou mensagem nova"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span id="avisos-txt">Ativar avisos</span></button>
+      <button type="button" class="btn sutil interr" id="robo-mim" aria-pressed="false" title="Quando ligado, o assistente responde as dúvidas dos cidadãos enquanto você não responde. Você continua vendo tudo."><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>Robô responde por mim</span><b class="estado">desligado</b></button>
+      <button type="button" class="btn sutil" id="avisos" title="Aviso no navegador e som quando chegar cidadão para você ou mensagem nova"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span id="avisos-txt">Ativar avisos</span></button>
       <button type="button" class="btn sutil" id="meu-cad" title="Seu nome e telefone no sistema"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Meu cadastro</span><b class="estado" id="meu-cad-st" hidden>aguardando</b></button>
     </div>
   </nav>
@@ -54,7 +54,7 @@
   <span class="sr" id="quente-sr" aria-live="polite"></span>
   <section class="faixa-espera" id="espera" aria-labelledby="espera-t" hidden>
     <h2 id="espera-t">Para assumir <span class="cont" id="espera-n">0</span></h2>
-    <p class="alerta-quente" id="alerta-quente" hidden><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><span id="alerta-quente-txt">Cliente quente esperando: atenda agora</span><button type="button" class="btn" id="som-quente" hidden>Ligar o som</button></p>
+    <p class="alerta-quente" id="alerta-quente" hidden><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><span id="alerta-quente-txt">Cidadão prioritário esperando: atenda agora</span><button type="button" class="btn" id="som-quente" hidden>Ligar o som</button></p>
     <div class="ofertas" id="ofertas"></div>
   </section>
 
@@ -82,10 +82,10 @@
         <button type="button" data-f="" aria-pressed="true">Todos <span id="ct-n"></span></button>
         <button type="button" data-f="em_atendimento" aria-pressed="false">Em atendimento</button>
         <button type="button" data-f="retornar" aria-pressed="false">Retornar</button>
-        <button type="button" data-f="negociando" aria-pressed="false">Negociando</button>
+        <button type="button" data-f="negociando" aria-pressed="false">Em acompanhamento</button>
         <button type="button" data-f="novo" aria-pressed="false">Novo</button>
-        <button type="button" data-f="ganho" aria-pressed="false">Ganho</button>
-        <button type="button" data-f="perdido" aria-pressed="false">Perdido</button>
+        <button type="button" data-f="ganho" aria-pressed="false">Resolvido</button>
+        <button type="button" data-f="perdido" aria-pressed="false">Encerrado</button>
         <button type="button" data-f="invalido" aria-pressed="false">Inválido</button>
       </div>
       <div class="lista" id="contatos" aria-label="Meus contatos"></div>
@@ -95,7 +95,7 @@
       <div class="inicio" id="inicio">
         <div class="vazio-grande" id="inicio-txt">
           <svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>
-          <p><strong>Escolha uma conversa</strong> na lista ao lado, ou assuma um cliente na faixa de cima.</p>
+          <p><strong>Escolha uma conversa</strong> na lista ao lado, ou assuma um cidadão na faixa de cima.</p>
           <p class="mut peq">Com mais de uma conversa, troque pelas abas acima do chat. Mensagem nova aparece em destaque.</p>
         </div>
       </div>
@@ -104,7 +104,7 @@
         <div class="abas-conv" id="abas-conv" role="group" aria-label="Trocar de conversa" hidden></div>
         <header class="at-cab">
           <button type="button" class="btn sutil voltar" id="voltar" aria-label="Voltar para a lista"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
-          <h2><span id="at-nome">Lead</span> <span class="num" id="at-num"></span></h2>
+          <h2><span id="at-nome">Cidadão</span> <span class="num" id="at-num"></span></h2>
           <span class="mut peq" id="at-sobre"></span>
           <div class="det" id="at-det"></div>
           <div class="ligar" id="at-ligar-cel"></div>
@@ -143,13 +143,13 @@
           </div>
           <p class="mut peq" id="at-so-ler" hidden></p>
           <div class="retomar-barra" id="at-retomar" hidden>
-            <p id="at-retomar-txt">Atendimento encerrado. Você pode voltar a falar com este cliente.</p>
+            <p id="at-retomar-txt">Atendimento encerrado. Você pode voltar a falar com este cidadão.</p>
             <button type="button" class="btn pri" id="at-retomar-btn"><svg class="i" aria-hidden="true"><use href="#i-reopen"/></svg>Retomar conversa</button>
           </div>
         </footer>
-        <aside class="at-ficha" aria-label="Ficha do lead">
+        <aside class="at-ficha" aria-label="Ficha do cidadão">
           <div class="info-desk">
-            <h2 id="fi-nome">Lead</h2>
+            <h2 id="fi-nome">Cidadão</h2>
             <div class="sel" id="fi-sel" style="margin-top:8px"></div>
             <dl id="fi-dl" style="margin-top:12px"></dl>
           </div>
@@ -159,17 +159,17 @@
             <h3 class="info-desk">Encerrar atendimento</h3>
             <label class="campo">Resultado
               <select id="f-resultado">
-                <option value="vendeu">Vendeu</option><option value="retornar">Retornar</option>
-                <option value="negociando">Negociando</option><option value="sem_interesse">Sem interesse</option>
+                <option value="vendeu">Resolvido</option><option value="retornar">Retornar</option>
+                <option value="negociando">Em acompanhamento</option><option value="sem_interesse">Arquivado</option>
                 <option value="invalido">Inválido</option>
               </select></label>
             <div class="duas">
-              <label class="campo" data-campo="produto">Produto <select id="f-produto"></select></label>
+              <label class="campo" data-campo="produto">Assunto <select id="f-produto"></select></label>
               <label class="campo" data-campo="valor">Valor (R$) <input id="f-valor" type="number" min="0" step="0.01" inputmode="decimal"></label>
             </div>
             <label class="campo" data-campo="retornar_em" hidden>Retornar em <input id="f-retornar" type="datetime-local"></label>
             <label class="campo" data-campo="motivo" hidden>Motivo <select id="f-motivo"></select></label>
-            <label class="check"><input type="checkbox" id="f-por-fora"> Falei com o cliente fora do sistema (WhatsApp meu ou ligação)</label>
+            <label class="check"><input type="checkbox" id="f-por-fora"> Falei com o cidadão fora do sistema (WhatsApp meu ou ligação)</label>
             <label class="campo"><span id="f-nota-rot">Nota (opcional)</span> <textarea id="f-nota" maxlength="500" rows="2" placeholder="Ex.: começa segunda, 7h"></textarea></label>
             <div class="acoes">
               <button class="btn pri" type="submit">Encerrar atendimento</button>
