@@ -1,0 +1,152 @@
+{
+  "nome": "Câmara Municipal",
+  "token_gestor": "TROQUE-ESTE-TOKEN",
+  "url_publica": "http://localhost:8080",
+  "horarios": {
+    "seg": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "ter": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "qua": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "qui": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "sex": [
+      [
+        "08:00",
+        "17:00"
+      ]
+    ],
+    "sab": [],
+    "dom": []
+  },
+  "prazos": {
+    "oferta_min": 3,
+    "alerta_quente_min": 3,
+    "alerta_normal_min": 8,
+    "lembrete_min": 60
+  },
+  "equipe": [
+    {
+      "id": "atendente",
+      "nome": "Atendente",
+      "telefone": "5500999990001",
+      "codigo": "TROQUE-ESTE-CODIGO"
+    }
+  ],
+  "produtos": [],
+  "faq": [
+    {
+      "id": "requerimento",
+      "perguntas": [
+        "como fazer requerimento",
+        "requerimento",
+        "solicitar documento",
+        "certidao",
+        "protocolo"
+      ],
+      "resposta": "Para protocolar um requerimento, compareça ao setor de protocolo da Câmara de seg a sex, das 8h às 17h, ou envie pelo e-mail protocolo@camara.gov.br informando nome completo, CPF e o pedido."
+    },
+    {
+      "id": "sessoes",
+      "perguntas": [
+        "quando tem sessao",
+        "sessao ordinaria",
+        "reuniao",
+        "data da sessao",
+        "pauta"
+      ],
+      "resposta": "As sessões ordinárias ocorrem toda segunda-feira às 14h no Plenário. A pauta é publicada no site com 48h de antecedência. Sessões extraordinárias são convocadas conforme necessidade."
+    },
+    {
+      "id": "ouvidoria",
+      "perguntas": [
+        "ouvidoria",
+        "reclamacao",
+        "denuncia",
+        "sugestao",
+        "elogio"
+      ],
+      "resposta": "A Ouvidoria da Câmara recebe reclamações, sugestões, denúncias e elogios. Você pode registrar pelo e-mail ouvidoria@camara.gov.br ou pessoalmente de seg a sex, das 8h às 17h."
+    },
+    {
+      "id": "projeto-lei",
+      "perguntas": [
+        "projeto de lei",
+        "proposicao",
+        "emenda",
+        "votacao",
+        "votou"
+      ],
+      "resposta": "Para consultar projetos de lei, votações e proposições, acesse o portal de transparência no site da Câmara ou solicite no setor de apoio parlamentar."
+    },
+    {
+      "id": "gabinete",
+      "perguntas": [
+        "gabinete",
+        "vereador",
+        "contato do vereador",
+        "falar com vereador"
+      ],
+      "resposta": "Cada vereador tem seu gabinete no 2º andar da Câmara. Para falar com um vereador específico, informe o nome e te passo o contato do gabinete."
+    },
+    {
+      "id": "horario",
+      "perguntas": [
+        "qual o horario",
+        "funcionamento",
+        "horario de atendimento",
+        "abre que horas",
+        "fecha que horas"
+      ],
+      "resposta": "A Câmara atende o público de segunda a sexta, das 8h às 18h. Na sexta-feira o atendimento encerra às 17h."
+    },
+    {
+      "id": "transparencia",
+      "perguntas": [
+        "transparencia",
+        "licitacao",
+        "contrato",
+        "diario oficial",
+        "resolucao"
+      ],
+      "resposta": "Todos os atos administrativos, contratos e licitações estão disponíveis no portal de transparência do site da Câmara. Para documentos específicos, solicite pelo protocolo."
+    }
+  ],
+  "cerebro": {
+    "tipo": "regras"
+  },
+  "info": {
+    "horario_atendimento": "Segunda a sexta, das 8h às 18h (sexta até 17h)",
+    "endereco": "Rua da Câmara, s/n - Centro",
+    "pagamento": "",
+    "entrega": "",
+    "garantia": "",
+    "site": "",
+    "observacoes": "Câmara Municipal — atendimento ao cidadão. Não realize pagamentos por WhatsApp. Documentos oficiais só presencialmente ou pelos canais oficiais."
+  },
+  "aprendizado": {
+    "periodo": "semanal"
+  },
+  "aparencia": {
+    "tema": "claro",
+    "cor_destaque": "#1d4ed8",
+    "nome_exibido": "Câmara Municipal"
+  }
+}
